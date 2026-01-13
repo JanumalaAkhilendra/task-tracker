@@ -7,17 +7,19 @@
 body {
   margin: 0;
   min-height: 100vh;
-  background: #e0e5ec;;
+  background: #e0e5ec;
   display: flex;
   align-items: center;
   justify-content: center;
   font-family: 'Segoe UI', sans-serif;
+  padding: 16px;
 }
 
 /* Main container */
 .container {
-  width: 420px;
-  padding: 30px;
+  width: 100%;
+  max-width: 420px;
+  padding: 24px;
   border-radius: 20px;
   background: #e0e5ec;
   box-shadow:
@@ -28,21 +30,22 @@ body {
 /* Heading */
 h1 {
   text-align: center;
-  margin-bottom: 25px;
+  margin-bottom: 24px;
   color: #333;
+  font-size: 1.6rem;
 }
 
 /* Input section */
 .input-section {
   display: flex;
   gap: 12px;
-  margin-bottom: 25px;
+  margin-bottom: 24px;
 }
 
 /* Input box */
 input {
   flex: 1;
-  padding: 12px 15px;
+  padding: 12px 14px;
   border-radius: 12px;
   border: none;
   outline: none;
@@ -53,31 +56,36 @@ input {
   font-size: 14px;
 }
 
-/* Add Task button */
+/* Buttons */
 button {
-  padding: 12px 16px;
+  padding: 12px 14px;
   border-radius: 12px;
   border: none;
   background: #e0e5ec;
   cursor: pointer;
   font-weight: 600;
+  font-size: 13px;
   box-shadow:
     6px 6px 10px #a3b1c6,
     -6px -6px 10px #ffffff;
   transition: all 0.2s ease;
+  white-space: nowrap;
 }
 
-/* Button press effect */
 button:active {
   box-shadow:
     inset 6px 6px 10px #a3b1c6,
     inset -6px -6px 10px #ffffff;
 }
 
-/* Disabled button */
 button:disabled {
   opacity: 0.6;
   cursor: not-allowed;
+}
+
+/* Delete button */
+.delete-btn {
+  color: #c62828;
 }
 
 /* Task list */
@@ -90,6 +98,8 @@ ul {
 /* Task item */
 li {
   display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
   align-items: center;
   justify-content: space-between;
   padding: 14px;
@@ -103,8 +113,10 @@ li {
 
 /* Task text */
 li span {
+  flex: 1 1 100%;
   font-size: 14px;
   color: #333;
+  word-break: break-word;
 }
 
 /* Completed task */
@@ -112,4 +124,37 @@ li span {
   text-decoration: line-through;
   color: #2e7d32;
   font-weight: 600;
+}
+
+/* ---------- RESPONSIVE BREAKPOINTS ---------- */
+
+/* Tablets */
+@media (min-width: 600px) {
+  li span {
+    flex: 1;
+  }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  h1 {
+    font-size: 1.4rem;
+  }
+
+  .input-section {
+    flex-direction: column;
+  }
+
+  .input-section button {
+    width: 100%;
+  }
+
+  li {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  li button {
+    width: 100%;
+  }
 }
